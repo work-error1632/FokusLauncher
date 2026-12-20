@@ -86,14 +86,18 @@ jobs:
           [ -n "${ANDROID_KEY_ALIAS}" ] || missing+=("ANDROID_KEY_ALIAS")
           [ -n "${ANDROID_KEY_PASSWORD}" ] || missing+=("ANDROID_KEY_PASSWORD")
           if [ "${#missing[@]}" -gt 0 ]; then
-            echo "Missing required GitHub secrets: ${missing[*]}"
-            exit 1
+            echo "Signing secrets unavailable (${missing[*]}); building an unsigned APK for personal use."
+            echo "HAS_SIGNING_SECRETS=false" >> "${GITHUB_ENV}"
+          else
+            echo "HAS_SIGNING_SECRETS=true" >> "${GITHUB_ENV}"
           fi
 
       - name: Decode release keystore
+        if: env.HAS_SIGNING_SECRETS == 'true'
         run: printf '%s' "${{ secrets.ANDROID_KEYSTORE_B64 }}" | base64 --decode > "${{ runner.temp }}/release.keystore"
 
       - name: Validate keystore and alias
+        if: env.HAS_SIGNING_SECRETS == 'true'
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -104,6 +108,7 @@ jobs:
             -alias "${ANDROID_KEY_ALIAS}" > /dev/null
 
       - name: Build release APK
+        if: env.HAS_SIGNING_SECRETS == 'true'
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -111,10 +116,14 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew :app:assembleRelease
 
-      - name: Resolve signed APK
+      - name: Build unsigned release APK
+        if: env.HAS_SIGNING_SECRETS != 'true'
+        run: ./gradlew :app:assembleRelease
+
+      - name: Resolve release APK
         run: |
           ls -la app/build/outputs/apk/release
-          SIGNED_APK="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*-unsigned.apk' | head -n 1)"
+          SIGNED_APK="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' | sort | tail -n 1)"
           if [ -z "${SIGNED_APK}" ]; then
             echo "No signed APK was produced."
             exit 1
