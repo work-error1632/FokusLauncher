@@ -139,7 +139,7 @@ private fun SettingsHubContent(
                     ),
                     SubpageNavRow(
                             R.string.settings_accessibility,
-                            stringResource(R.string.settings_accessibility_subtitle),
+                            stringResource(R.string.settings_device_control_subtitle),
                             onOpenDeviceControlSettings,
                     ),
                     SubpageNavRow(

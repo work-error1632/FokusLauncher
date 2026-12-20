@@ -71,7 +71,7 @@ fun AccessibilityProminentDisclosureOverlay(
                     color = DisclosureOnBackground,
             )
             Text(
-                    text = stringResource(R.string.accessibility_prominent_disclosure_body),
+                    text = stringResource(R.string.accessibility_long_lock_disclosure_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = DisclosureOnBackground,
             )

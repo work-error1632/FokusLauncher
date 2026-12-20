@@ -65,7 +65,7 @@ import com.lu4p.fokuslauncher.usage.DigitalWellbeingHelper
 import com.lu4p.fokuslauncher.usage.ScreenTimeRepository
 import com.lu4p.fokuslauncher.usage.UsageStatsHelper
 import com.lu4p.fokuslauncher.usage.formatScreenTimeDuration
-import com.lu4p.fokuslauncher.utils.LockScreenHelper
+import com.lu4p.fokuslauncher.utils.DeviceAdminLockHelper
 import com.lu4p.fokuslauncher.utils.PrivateSpaceManager
 import com.lu4p.fokuslauncher.utils.registerBroadcastReceiverNotExported
 import com.lu4p.fokuslauncher.utils.registerStickyBroadcastReceiverNotExported
@@ -113,7 +113,6 @@ data class HomeUiState(
     val showHomeBattery: Boolean = true,
     val isDefaultLauncher: Boolean = true,
     val homeAlignment: HomeAlignment = HomeAlignment.LEFT,
-    val doubleTapEmptyLockEnabled: Boolean = false,
     val doubleTapEmptyActionEnabled: Boolean = false,
     val launcherFontScale: Float = LauncherFontScale.DEFAULT,
     /** Image / non-black wallpaper — stronger home scrim for readability. */
@@ -312,8 +311,8 @@ class HomeViewModel @Inject constructor(
     private val _showWeatherAppPicker = MutableStateFlow(false)
     val showWeatherAppPicker: StateFlow<Boolean> = _showWeatherAppPicker.asStateFlow()
 
-    private val _requestLockAccessibilitySettings = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val requestLockAccessibilitySettings = _requestLockAccessibilitySettings.asSharedFlow()
+    private val _requestDeviceAdminActivation = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val requestDeviceAdminActivation = _requestDeviceAdminActivation.asSharedFlow()
 
     private val _categoryOptions = MutableStateFlow<List<String>>(emptyList())
     val categoryOptions: StateFlow<List<String>> = _categoryOptions.asStateFlow()
@@ -1567,23 +1566,12 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun refreshDoubleTapLockEffective() {
-        viewModelScope.launch {
-            recomputeDoubleTapEmptyUi(
-                    preferencesManager.doubleTapEmptyLockFlow.first(),
-                    preferencesManager.doubleTapEmptyTargetFlow.first(),
-            )
-        }
-    }
-
     private fun recomputeDoubleTapEmptyUi(
             lockEnabled: Boolean,
             target: WidgetTapTarget?,
     ) {
-        val svcEnabled = LockScreenHelper.isLockAccessibilityServiceEnabled(context)
         _uiState.value =
             _uiState.value.copy(
-                    doubleTapEmptyLockEnabled = lockEnabled && svcEnabled,
                     doubleTapEmptyActionEnabled = lockEnabled || target != null,
             )
     }
@@ -1599,7 +1587,7 @@ class HomeViewModel @Inject constructor(
 
     fun recheckDefaultLauncher() = checkDefaultLauncher()
 
-    /** Double-tap on the empty region above home screen apps; locks via accessibility if enabled. */
+    /** Double-tap on the empty region above home screen apps; locks through device admin if enabled. */
     fun onDoubleTapEmptyLock() {
         viewModelScope.launch {
             lockScreenFromDoubleTapIfEnabled()
@@ -1618,10 +1606,12 @@ class HomeViewModel @Inject constructor(
 
     private suspend fun lockScreenFromDoubleTapIfEnabled() {
         if (!preferencesManager.doubleTapEmptyLockFlow.first()) return
-        if (!LockScreenHelper.isLockAccessibilityServiceEnabled(context)) return
-        if (LockScreenHelper.lockScreenIfPossible()) return
+        if (!DeviceAdminLockHelper.isDeviceAdminActive(context)) {
+            _requestDeviceAdminActivation.emit(Unit)
+            return
+        }
+        if (DeviceAdminLockHelper.lockScreenIfPossible(context)) return
         Toast.makeText(context, R.string.double_tap_lock_failed, Toast.LENGTH_SHORT).show()
-        _requestLockAccessibilitySettings.emit(Unit)
     }
 
     fun openDefaultLauncherSettings() {

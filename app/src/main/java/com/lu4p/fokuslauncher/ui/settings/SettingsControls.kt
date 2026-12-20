@@ -126,13 +126,6 @@ internal data class WidgetTapPickerRow(
         val emptyLabel: (Context, Resources) -> String = ::formatWidgetAppEmptyLabel,
 )
 
-internal data class DeviceControlToggleRow(
-        @param:StringRes val labelRes: Int,
-        val subtitle: String,
-        val checked: Boolean,
-        val onCheckedChange: (Boolean) -> Unit,
-)
-
 internal data class CommunityLink(
         val icon: ImageVector,
         val titleRes: Int,

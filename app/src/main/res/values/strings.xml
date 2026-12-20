@@ -202,11 +202,13 @@
     <string name="settings_photo_drawer_overlay_subtitle">Increases how dark the full-screen dim is behind the app drawer.</string>
     <string name="settings_section_home_screen">Home screen</string>
     <string name="settings_accessibility">Device Control</string>
-    <string name="settings_accessibility_subtitle">Manage features that need accessibility access</string>
+    <string name="settings_accessibility_subtitle">Manage screen locking and long-lock behavior</string>
+    <string name="settings_device_control_subtitle">Manage screen locking and long-lock behavior</string>
     <string name="settings_accessibility_page_title">Device Control</string>
     <string name="settings_accessibility_permission">Accessibility permission</string>
     <string name="settings_accessibility_permission_enabled">Granted for Fokus Launcher</string>
-    <string name="settings_accessibility_permission_disabled">Required for double tap to lock and return home after long lock</string>
+    <string name="settings_accessibility_permission_disabled">Required only for return home after long lock</string>
+    <string name="settings_accessibility_long_lock_required">Required only for return home after long lock</string>
     <string name="settings_home_widgets">Configure widgets</string>
     <string name="settings_home_widgets_subtitle">Choose which widgets to show and which apps to open when you tap them</string>
     <string name="settings_show_home_clock">Show clock</string>
@@ -345,15 +347,19 @@
     <string name="settings_widget_calendar_app">Calendar app</string>
     <string name="settings_double_tap_to_lock">Double tap to lock</string>
     <string name="settings_double_tap_to_lock_subtitle">Lock the device by double tapping empty space on the home screen</string>
+    <string name="settings_double_tap_to_lock_admin_subtitle">Requires device administrator approval to lock the screen</string>
+    <string name="device_admin_lock_label">Fokus screen lock</string>
+    <string name="device_admin_lock_description">Allows Fokus to lock the screen when you double-tap an empty area of the home screen.</string>
+    <string name="device_admin_lock_explanation">Fokus uses device administrator access only to lock the screen when you double-tap an empty area of the home screen.</string>
     <string name="settings_return_home_after_long_lock">Return home after long lock</string>
     <string name="settings_return_home_after_long_lock_subtitle">After unlock, show the launcher if the device stayed locked long enough</string>
     <string name="settings_long_lock_duration">Long lock duration</string>
     <string name="settings_long_lock_duration_subtitle">How long the device must stay locked before Fokus returns to your home screen on unlock.</string>
     <string name="accessibility_lock_service_label">Fokus device control</string>
-    <string name="accessibility_lock_service_description">Supports optional double-tap lock on the Fokus home screen and returning to this launcher after a long lock when you enable that in the app. Does not read screen content from other apps or collect their data.</string>
+    <string name="accessibility_long_lock_service_description">Supports returning to this launcher after a long lock when you enable that in the app. Does not read screen content from other apps or collect their data.</string>
     <!-- Stand-alone AccessibilityService prominent disclosure (Play User Data policy); do not merge with other privacy copy -->
     <string name="accessibility_prominent_disclosure_title">Accessibility service</string>
-    <string name="accessibility_prominent_disclosure_body">Fokus uses AccessibilityService only for optional double-tap lock and return home after a long lock (if you turn that on). It does not read other apps’ screens. Processing stays on your device; we do not sell it, upload it, or use it for ads or analytics. You enable or disable the service in Android settings.</string>
+    <string name="accessibility_long_lock_disclosure_body">Fokus uses AccessibilityService only to return to the home screen after a long lock if you enable that feature. It does not read other apps’ screens. Processing stays on your device; we do not sell it, upload it, or use it for ads or analytics. You enable or disable the service in Android settings.</string>
     <string name="accessibility_prominent_disclosure_checkbox">I have read the above and agree.</string>
     <string name="accessibility_prominent_disclosure_continue">Continue</string>
     <string name="accessibility_prominent_disclosure_not_now">Not now</string>

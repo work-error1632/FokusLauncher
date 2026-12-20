@@ -1,5 +1,7 @@
 package com.lu4p.fokuslauncher.ui.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -30,6 +31,7 @@ import com.lu4p.fokuslauncher.ui.components.AccessibilityProminentDisclosureOver
 import com.lu4p.fokuslauncher.ui.settings.components.SettingsToggleRow
 import com.lu4p.fokuslauncher.ui.theme.FokusBackdrop
 import com.lu4p.fokuslauncher.ui.util.OnResumeEffect
+import com.lu4p.fokuslauncher.utils.DeviceAdminLockHelper
 import com.lu4p.fokuslauncher.utils.LockScreenHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,21 +60,12 @@ fun DeviceControlSettingsScreen(
         }
     }
 
-    val deviceControlToggleRows =
-            listOf(
-                    DeviceControlToggleRow(
-                            R.string.settings_double_tap_to_lock,
-                            stringResource(R.string.settings_double_tap_to_lock_subtitle),
-                            uiState.doubleTapEmptyLock,
-                            viewModel::setDoubleTapEmptyLock,
-                    ),
-                    DeviceControlToggleRow(
-                            R.string.settings_return_home_after_long_lock,
-                            stringResource(R.string.settings_return_home_after_long_lock_subtitle),
-                            uiState.longLockReturnHome,
-                            viewModel::setLongLockReturnHome,
-                    ),
-            )
+    val deviceAdminActivationLauncher =
+            rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                if (DeviceAdminLockHelper.isDeviceAdminActive(context)) {
+                    viewModel.setDoubleTapEmptyLock(true)
+                }
+            }
 
     Box(
             modifier = Modifier
@@ -97,7 +90,7 @@ fun DeviceControlSettingsScreen(
                                             if (lockAccessibilityOn) {
                                                 R.string.settings_accessibility_permission_enabled
                                             } else {
-                                                R.string.settings_accessibility_permission_disabled
+                                                R.string.settings_accessibility_long_lock_required
                                             }
                                     ),
                             checked = lockAccessibilityOn,
@@ -112,15 +105,40 @@ fun DeviceControlSettingsScreen(
                     )
                 }
 
-                items(
-                        deviceControlToggleRows,
-                        key = { it.labelRes },
-                ) { row ->
+                item {
                     SettingsToggleRow(
-                            label = stringResource(row.labelRes),
-                            subtitle = row.subtitle,
-                            checked = row.checked,
-                            onCheckedChange = row.onCheckedChange,
+                            label = stringResource(R.string.settings_double_tap_to_lock),
+                            subtitle =
+                                    stringResource(
+                                            R.string.settings_double_tap_to_lock_admin_subtitle
+                                    ),
+                            checked = uiState.doubleTapEmptyLock,
+                            onCheckedChange = { enabled ->
+                                when {
+                                    !enabled -> {
+                                        DeviceAdminLockHelper.removeDeviceAdmin(context)
+                                        viewModel.setDoubleTapEmptyLock(false)
+                                    }
+                                    DeviceAdminLockHelper.isDeviceAdminActive(context) ->
+                                            viewModel.setDoubleTapEmptyLock(true)
+                                    else ->
+                                            deviceAdminActivationLauncher.launch(
+                                                    DeviceAdminLockHelper.activationIntent(context)
+                                            )
+                                }
+                            },
+                    )
+                }
+
+                item {
+                    SettingsToggleRow(
+                            label = stringResource(R.string.settings_return_home_after_long_lock),
+                            subtitle =
+                                    stringResource(
+                                            R.string.settings_return_home_after_long_lock_subtitle
+                                    ),
+                            checked = uiState.longLockReturnHome,
+                            onCheckedChange = viewModel::setLongLockReturnHome,
                             enabled = lockAccessibilityOn,
                     )
                 }

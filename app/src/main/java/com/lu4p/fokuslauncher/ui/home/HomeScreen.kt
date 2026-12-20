@@ -99,7 +99,7 @@ import com.lu4p.fokuslauncher.ui.util.appOptionsAccessibilityAction
 import com.lu4p.fokuslauncher.ui.util.clickableNoRippleWithSystemSound
 import com.lu4p.fokuslauncher.ui.util.combinedClickableWithSystemSound
 import com.lu4p.fokuslauncher.ui.util.LocalSystemClickSound
-import com.lu4p.fokuslauncher.utils.LockScreenHelper
+import com.lu4p.fokuslauncher.utils.DeviceAdminLockHelper
 
 private val LocalHomeIconLoader = compositionLocalOf<suspend (AppInfo) -> android.graphics.drawable.Drawable?> { { null } }
 
@@ -154,14 +154,13 @@ fun HomeScreen(
     val onDoubleTapEmpty = viewModel::onDoubleTapEmpty
 
     LaunchedEffect(viewModel) {
-        viewModel.requestLockAccessibilitySettings.collect {
-            LockScreenHelper.openAccessibilitySettings(context)
+        viewModel.requestDeviceAdminActivation.collect {
+            DeviceAdminLockHelper.openActivationPrompt(context)
         }
     }
 
     OnResumeEffect(lifecycleOwner, viewModel, alsoRunIfAlreadyResumed = true) {
         viewModel.recheckDefaultLauncher()
-        viewModel.refreshDoubleTapLockEffective()
         viewModel.refreshWeather()
         viewModel.refreshMedia()
         viewModel.refreshNotificationIndicators()

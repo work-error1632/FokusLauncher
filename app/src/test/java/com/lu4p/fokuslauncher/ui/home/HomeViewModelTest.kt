@@ -35,7 +35,7 @@ import com.lu4p.fokuslauncher.notification.NotificationIndicatorRepository
 import com.lu4p.fokuslauncher.pomodoro.PomodoroRepository
 import com.lu4p.fokuslauncher.pomodoro.PomodoroUiState
 import com.lu4p.fokuslauncher.usage.ScreenTimeRepository
-import com.lu4p.fokuslauncher.utils.LockScreenHelper
+import com.lu4p.fokuslauncher.utils.DeviceAdminLockHelper
 import com.lu4p.fokuslauncher.utils.PrivateSpaceManager
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -1155,18 +1155,43 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `onDoubleTapEmptyLock calls lockScreenIfPossible when enabled`() {
-        mockkObject(LockScreenHelper)
-        every { LockScreenHelper.isLockAccessibilityServiceEnabled(any()) } returns true
-        every { LockScreenHelper.lockScreenIfPossible() } returns true
+    fun `onDoubleTapEmptyLock uses device admin to lock when enabled`() {
+        mockkObject(DeviceAdminLockHelper)
+        every { DeviceAdminLockHelper.isDeviceAdminActive(any()) } returns true
+        every { DeviceAdminLockHelper.lockScreenIfPossible(any()) } returns true
         every { preferencesManager.doubleTapEmptyLockFlow } returns flowOf(true)
 
         val viewModel = createViewModel()
         viewModel.onDoubleTapEmptyLock()
         testDispatcher.scheduler.runCurrent()
 
-        verify { LockScreenHelper.lockScreenIfPossible() }
-        unmockkObject(LockScreenHelper)
+        verify { DeviceAdminLockHelper.lockScreenIfPossible(any()) }
+        unmockkObject(DeviceAdminLockHelper)
+    }
+
+    @Test
+    fun `double tap requests device admin activation when admin is not active`() {
+        mockkObject(DeviceAdminLockHelper)
+        every { DeviceAdminLockHelper.isDeviceAdminActive(any()) } returns false
+        every { preferencesManager.doubleTapEmptyLockFlow } returns flowOf(true)
+
+        val viewModel = createViewModel()
+        var activationRequested = false
+        val collector =
+                CoroutineScope(testDispatcher).launch {
+                    viewModel.requestDeviceAdminActivation.collect {
+                        activationRequested = true
+                    }
+                }
+        testDispatcher.scheduler.runCurrent()
+
+        viewModel.onDoubleTapEmptyLock()
+        testDispatcher.scheduler.runCurrent()
+
+        assertTrue(activationRequested)
+        verify(exactly = 0) { DeviceAdminLockHelper.lockScreenIfPossible(any()) }
+        collector.cancel()
+        unmockkObject(DeviceAdminLockHelper)
     }
 
     @Test
@@ -1194,9 +1219,9 @@ class HomeViewModelTest {
 
     @Test
     fun `onDoubleTapEmpty locks instead of launching configured app when lock is enabled`() {
-        mockkObject(LockScreenHelper)
-        every { LockScreenHelper.isLockAccessibilityServiceEnabled(any()) } returns true
-        every { LockScreenHelper.lockScreenIfPossible() } returns true
+        mockkObject(DeviceAdminLockHelper)
+        every { DeviceAdminLockHelper.isDeviceAdminActive(any()) } returns true
+        every { DeviceAdminLockHelper.lockScreenIfPossible(any()) } returns true
         every { preferencesManager.doubleTapEmptyLockFlow } returns flowOf(true)
         every { preferencesManager.doubleTapEmptyTargetFlow } returns
                 flowOf(WidgetTapTarget(ShortcutTarget.App("com.lu4p.music"), "0"))
@@ -1205,9 +1230,9 @@ class HomeViewModelTest {
         viewModel.onDoubleTapEmpty()
         testDispatcher.scheduler.runCurrent()
 
-        verify { LockScreenHelper.lockScreenIfPossible() }
+        verify { DeviceAdminLockHelper.lockScreenIfPossible(any()) }
         verify(exactly = 0) { appRepository.launchApp("com.lu4p.music") }
-        unmockkObject(LockScreenHelper)
+        unmockkObject(DeviceAdminLockHelper)
     }
 
     @Test

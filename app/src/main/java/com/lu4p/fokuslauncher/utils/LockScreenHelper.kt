@@ -26,8 +26,6 @@ object LockScreenHelper {
         return enabled.split(':').any { it.trim().equals(expected, ignoreCase = true) }
     }
 
-    fun lockScreenIfPossible(): Boolean = LockScreenAccessibilityService.lockScreenNow()
-
     fun openAccessibilitySettings(context: Context) {
         try {
             context.startActivity(

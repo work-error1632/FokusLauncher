@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import com.lu4p.fokuslauncher.data.local.PreferencesManager
@@ -20,7 +19,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Runs only when the user enables this app in system accessibility settings. Uses
- * [performGlobalAction] for lock/home and optional return-home-after-long-lock, driven by
+ * [performGlobalAction] for home and optional return-home-after-long-lock, driven by
  * screen off / user present broadcasts. It does not read other apps' UI (window content is
  * disabled in XML and the service config limits events to this package only).
  */
@@ -51,14 +50,12 @@ class LockScreenAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
         preferencesManager = PreferencesManager(applicationContext)
         registerScreenStateReceiver()
-        instance = this
     }
 
     override fun onDestroy() {
         cancelScheduledReturnHomeAlarm()
         unregisterScreenStateReceiver()
         serviceScope.cancel()
-        if (instance === this) instance = null
         super.onDestroy()
     }
 
@@ -173,13 +170,4 @@ class LockScreenAccessibilityService : AccessibilityService() {
 
     private fun longLockThresholdMs(minutes: Int): Long = minutes * 60_000L
 
-    companion object {
-        @Volatile private var instance: LockScreenAccessibilityService? = null
-
-        fun lockScreenNow(): Boolean {
-            val svc = instance ?: return false
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
-            return svc.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
-        }
-    }
 }

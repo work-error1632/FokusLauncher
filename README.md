@@ -76,12 +76,14 @@ active.
 
 ### Device controls (optional)
 
-These features need Android's accessibility service.
+Double tap to lock needs Fokus to be enabled as a device administrator. It uses
+the force-lock policy only; Android asks you to approve this access.
 
 **Double tap to lock** locks the screen from a double-tap on empty home space.
 **Return home after long lock** notices when the device stayed locked with the
 screen off longer than a threshold you set (default 15 minutes) and brings Fokus
-to the foreground on unlock so you start on the home screen.
+to the foreground on unlock so you start on the home screen. This feature needs
+Android's optional accessibility service.
 
 ## First-Run Experience
 
@@ -141,8 +143,8 @@ preferences, and Navigation Compose for screen flow.
 | `EXPAND_STATUS_BAR`       | Open notification shade from swipe-down gestures |
 | `SET_WALLPAPER`           | Set image or solid black wallpaper from settings |
 
-**Double tap to lock** and **return home after long lock** require the optional
-accessibility service.
+**Double tap to lock** requires device administrator approval. **Return home
+after long lock** requires the optional accessibility service.
 
 ## Contributing
 
