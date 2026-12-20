@@ -127,13 +127,6 @@
     <string name="settings_weather_location_enable_button">启用</string>
     <string name="settings_weather_app_system_default">系统默认</string>
     <string name="settings_weather_app_not_configured">未设置</string>
-    <string name="settings_connect_section">连接</string>
-    <string name="settings_github_title">在 GitHub 上给个 Star</string>
-    <string name="settings_github_subtitle">查看源代码并参与贡献</string>
-    <string name="settings_weblate_title">帮助翻译</string>
-    <string name="settings_weblate_subtitle">在 Weblate 上贡献翻译</string>
-    <string name="settings_matrix_title">加入讨论</string>
-    <string name="settings_matrix_subtitle">获取帮助并给予反馈</string>
     <string name="cd_delete_category">删除分类</string>
     <string name="category_name_label">分类名称</string>
     <string name="category_action_edit_apps">编辑分类中的应用</string>

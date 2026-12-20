@@ -249,18 +249,15 @@
         <item quantity="one">%d parancsikon beállítva</item>
         <item quantity="other">%d parancsikon beállítva</item>
     </plurals>
-    <string name="settings_weblate_subtitle">Járuljon hozzá a fordításokhoz a Weblate-n</string>
     <string name="settings_no_renamed_apps">Nincsenek átnevezett alkalmazások</string>
     <string name="settings_font_import_ttf_subtitle">Használjon egy TrueType típust a készülékéről</string>
     <string name="onboarding_choose_apps">Alkalmazások kiválasztása</string>
     <string name="visual_style_sage">Zsálya</string>
-    <string name="settings_github_subtitle">Forráskód megtekintése és támogatása</string>
     <string name="onboarding_skip">Kihagyás</string>
     <string name="onboarding_tip_longpress">Tartsa lenyomva a kezdőképernyőn annak szerkesztéséhez, vagy a beállítások megnyitásához</string>
     <string name="settings_dot_search_add_search_target_app">Keresés célja</string>
     <string name="settings_dot_search_search_mode_label">Keresés célja</string>
     <string name="settings_profile_names_reset">Visszaállítás</string>
-    <string name="settings_github_title">Csillagozza be GitHub-on</string>
     <string name="settings_dot_search_shortcut_mode_label">Azonnal megnyílik</string>
     <string name="settings_glow_label">Izzóhatás</string>
     <string name="onboarding_set_default_button">Beállítás alapértelmezettként</string>
@@ -296,7 +293,6 @@
     <string name="cd_open_subpage">Új képernyő megnyitása</string>
     <string name="settings_app_picker_title">Alkalmazás kiválasztása</string>
     <string name="settings_weather_location_enable_button">Engedélyezés</string>
-    <string name="settings_matrix_subtitle">Kérjen segítséget és küldjön visszajelzést</string>
     <string name="settings_section_hidden_apps">Rejtett alkalmazások</string>
     <string name="onboarding_welcome_subtitle">Egy letisztult kezdőképernyő</string>
     <string name="onboarding_tip_swipe">Csúsztasson felfelé az alkalmazásfiók megnyitásához</string>
@@ -320,13 +316,10 @@
     <string name="settings_font_custom_imported">Importált betűtípus</string>
     <string name="settings_dot_search_screen_title">Pont keresés &amp; gyorsparancsok</string>
     <string name="onboarding_swipe_not_set">Nincs beállítva</string>
-    <string name="settings_weblate_title">Segítsen a fordításokban</string>
-    <string name="settings_connect_section">Kapcsolat</string>
     <string name="settings_dot_search_pick_default_app">Válasszon `. query`alkalmazást</string>
     <string name="onboarding_set_default_subtitle">Állítsa be a Fokus-t alapértelmezettként hogy minden kezdőképernyőre történő visszatérésnél elinduljon</string>
     <string name="visual_style_rose">Rózsa</string>
     <string name="visual_style_sky">Égkék</string>
-    <string name="settings_matrix_title">Csatlakozzon a beszélgetéshez</string>
     <string name="settings_glow_subtitle">Egy enyhe ragyogás a szövegek és ikonok körül</string>
     <plurals name="settings_categories_count">
         <item quantity="one">%d kategória</item>

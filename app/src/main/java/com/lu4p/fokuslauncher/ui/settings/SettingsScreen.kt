@@ -1,7 +1,6 @@
 package com.lu4p.fokuslauncher.ui.settings
 
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -29,7 +27,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lu4p.fokuslauncher.R
@@ -48,7 +45,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsScreen(
         viewModel: SettingsViewModel = hiltViewModel(),
-        discordInvitationViewModel: DiscordInvitationViewModel = hiltViewModel(),
         onNavigateBack: () -> Unit = {},
         onEditHomeScreen: () -> Unit = {},
         onEditRightShortcuts: () -> Unit = {},
@@ -67,8 +63,6 @@ fun SettingsScreen(
 
     val showResetConfirm = remember { mutableStateOf(false) }
 
-    DiscordInvitationHost(viewModel = discordInvitationViewModel)
-
     Column(
             modifier =
                     Modifier.fillMaxSize()
@@ -84,7 +78,6 @@ fun SettingsScreen(
 
         SettingsHubContent(
                 viewModel = viewModel,
-                discordInvitationViewModel = discordInvitationViewModel,
                 uiState = uiState,
                 context = context,
                 onOpenAppearanceSettings = onOpenAppearanceSettings,
@@ -114,7 +107,6 @@ fun SettingsScreen(
 @Composable
 private fun SettingsHubContent(
         viewModel: SettingsViewModel,
-        discordInvitationViewModel: DiscordInvitationViewModel,
         uiState: SettingsUiState,
         context: Context,
         onOpenAppearanceSettings: () -> Unit,
@@ -129,7 +121,6 @@ private fun SettingsHubContent(
         onOpenGesturesSettings: () -> Unit,
         onShowResetConfirm: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     val homeScreenSubpageRows =
             listOf(
                     SubpageNavRow(
@@ -263,45 +254,6 @@ private fun SettingsHubContent(
                     verticalPadding = 14.dp,
                     onClick = onOpenAppsManagementSettings,
                     trailing = { SubpageChevron() },
-            )
-        }
-        item { SettingsDivider() }
-
-        item { SectionHeader(stringResource(R.string.settings_connect_section)) }
-        items(communityLinks, key = { it.url }) { link ->
-            SettingsRow(
-                    label = stringResource(link.titleRes),
-                    subtitle = stringResource(link.subtitleRes),
-                    verticalPadding = 14.dp,
-                    leading = {
-                        LauncherIcon(
-                                imageVector = link.icon,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                iconSize = 24.dp,
-                        )
-                    },
-                    trailing = {
-                        LauncherIcon(
-                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = stringResource(R.string.cd_open_link),
-                                tint = MaterialTheme.colorScheme.secondary,
-                                iconSize = 18.dp,
-                        )
-                    },
-                    onClick = {
-                        if (link.url == DISCORD_COMMUNITY_URL) {
-                            scope.launch {
-                                discordInvitationViewModel.openDiscordLink { context.openDiscordCommunity() }
-                            }
-                        } else {
-                            context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, link.url.toUri()).apply {
-                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                    }
-                            )
-                        }
-                    },
             )
         }
         item { SettingsDivider() }

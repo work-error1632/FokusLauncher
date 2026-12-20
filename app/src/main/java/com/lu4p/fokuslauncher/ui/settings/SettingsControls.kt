@@ -31,13 +31,9 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.LocalCafe
 import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
@@ -58,7 +54,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -125,43 +120,6 @@ internal data class WidgetTapPickerRow(
         val onClear: () -> Unit,
         val emptyLabel: (Context, Resources) -> String = ::formatWidgetAppEmptyLabel,
 )
-
-internal data class CommunityLink(
-        val icon: ImageVector,
-        val titleRes: Int,
-        val subtitleRes: Int,
-        val url: String,
-)
-
-internal const val DISCORD_COMMUNITY_URL = "https://discord.gg/DHVPC9Ty7g"
-
-internal val communityLinks =
-        listOf(
-                CommunityLink(
-                        Icons.Filled.Star,
-                        R.string.settings_github_title,
-                        R.string.settings_github_subtitle,
-                        "https://github.com/luantak/FokusLauncher",
-                ),
-                CommunityLink(
-                        Icons.Outlined.Translate,
-                        R.string.settings_weblate_title,
-                        R.string.settings_weblate_subtitle,
-                        "https://hosted.weblate.org/engage/fokus-launcher/",
-                ),
-                CommunityLink(
-                        Icons.Filled.ChatBubble,
-                        R.string.settings_matrix_title,
-                        R.string.settings_matrix_subtitle,
-                        DISCORD_COMMUNITY_URL,
-                ),
-                CommunityLink(
-                        Icons.Outlined.LocalCafe,
-                        R.string.settings_paypal_title,
-                        R.string.settings_paypal_subtitle,
-                        "https://paypal.me/PScheduikat",
-                ),
-        )
 
 internal fun Context.hasCoarseLocationPermission(): Boolean =
         ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==

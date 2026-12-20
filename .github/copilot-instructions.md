@@ -131,22 +131,16 @@ app/src/main/java/com/lu4p/fokuslauncher/
 
 ## Continuous Integration
 
-The project uses GitHub Actions for CI/CD (`.github/workflows/android-build-and-release.yml`):
+The project uses GitHub Actions for build and test CI (`.github/workflows/android-build-and-release.yml`):
 
 **Build Workflow (on push/PR):**
 1. Checkout code
 2. Set up JDK 21 (Temurin)
 3. Set up Gradle with caching
 4. Set up Android SDK (platform-tools, platforms;android-36, build-tools;36.0.0)
-5. Build debug APK with `./gradlew :app:assembleDebug`
-6. Upload APK as artifact
-
-**Release Workflow (on GitHub release):**
-1. Same setup as build workflow
-2. Validate signing secrets are present
-3. Decode keystore from base64
-4. Build signed release APK with `./gradlew :app:assembleRelease`
-5. Attach APK to GitHub release
+5. Run unit tests with `./gradlew testDebugUnitTest`
+6. Build debug APK with `./gradlew :app:assembleDebug`
+7. Upload APK as artifact
 
 **To ensure CI passes:**
 - Always test builds locally before pushing

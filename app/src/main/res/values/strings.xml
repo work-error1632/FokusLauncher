@@ -551,24 +551,9 @@
     <string name="settings_weather_app_system_default">System default</string>
     <string name="settings_weather_app_not_configured">Not configured</string>
 
-    <!-- Settings - Connect section -->
-    <string name="settings_connect_section">Connect</string>
-    <string name="settings_github_title">Star on GitHub</string>
-    <string name="settings_github_subtitle">View source and contribute</string>
-    <string name="settings_weblate_title">Help translate</string>
-    <string name="settings_weblate_subtitle">Contribute translations on Weblate</string>
-    <string name="settings_matrix_title">Join the discussion</string>
-    <string name="settings_matrix_subtitle">Get help and share feedback</string>
-    <string name="settings_paypal_title">Buy me a focus break</string>
-    <string name="settings_paypal_subtitle">Tip via PayPal — caffeine funds welcome</string>
-
     <!-- Settings - App drawer -->
     <string name="action_add_shortcut_to_drawer">Add %1$s to app drawer</string>
     <string name="settings_section_drawer_shortcuts">App drawer shortcuts</string>
     <string name="settings_no_drawer_shortcuts">No added shortcuts. Use the + button beside an app action in the drawer long-press menu.</string>
     <string name="cd_remove_drawer_shortcut">Remove shortcut from app drawer</string>
-    <string name="discord_invitation_title">Help shape Fokus</string>
-    <string name="discord_invitation_body">Join our Discord community to share ideas, get help, and see what’s coming next.</string>
-    <string name="discord_invitation_join">Join Discord</string>
-    <string name="discord_invitation_decline">No thanks</string>
 </resources>

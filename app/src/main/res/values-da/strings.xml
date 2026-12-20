@@ -189,13 +189,6 @@
     <string name="settings_weather_location_enable_button">Aktiver</string>
     <string name="settings_weather_app_system_default">System standard</string>
     <string name="settings_weather_app_not_configured">Ikke valgt</string>
-    <string name="settings_connect_section">Tilslut</string>
-    <string name="settings_github_title">Giv en stjerne på GitHub</string>
-    <string name="settings_github_subtitle">Se kildekoden og bidrag</string>
-    <string name="settings_weblate_title">Hjælp med at oversætte</string>
-    <string name="settings_weblate_subtitle">Bidrag med oversættelser på Weblate</string>
-    <string name="settings_matrix_title">Tag del i samtalen</string>
-    <string name="settings_matrix_subtitle">Få hjælp og del din tilbagemelding</string>
     <string name="cd_open_subpage">Åbner en anden skærm</string>
     <string name="search_icons">Søg efter ikoner</string>
     <string name="icon_picker_current_icon">Valgt ikon</string>

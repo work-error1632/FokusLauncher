@@ -225,13 +225,6 @@
     <string name="settings_weather_app_system_default">Systemstandard</string>
     <string name="settings_weather_app_not_configured">Nicht konfiguriert</string>
     <!-- Settings - Connect section -->
-    <string name="settings_connect_section">Verbinden</string>
-    <string name="settings_github_title">Stern auf GitHub geben</string>
-    <string name="settings_github_subtitle">Quellcode ansehen und mitmachen</string>
-    <string name="settings_weblate_title">Beim Übersetzen helfen</string>
-    <string name="settings_weblate_subtitle">Übersetzungen auf Weblate beitragen</string>
-    <string name="settings_matrix_title">Am Chat teilnehmen</string>
-    <string name="settings_matrix_subtitle">Hilfe erhalten und Feedback geben</string>
     <string name="settings_font_import_failed_invalid">Datei entspricht keiner gültigen TrueType Schriftart</string>
     <string name="settings_font_import_failed_unreadable">Datei konnte nicht gelesen werden</string>
     <string name="settings_font_custom_imported">Importierte Schriftart</string>
@@ -339,8 +332,6 @@
     <string name="settings_notification_indicator_color_purple">Lila</string>
     <string name="settings_look_section_display">Anzeige</string>
     <string name="drawer_reorder_done">Fertig</string>
-    <string name="settings_paypal_title">Spendier mir eine Denkpause</string>
-    <string name="settings_paypal_subtitle">Gönn\' uns mit PayPal eine Kaffeepause</string>
     <string name="settings_section_drawer_shortcuts">Verknüpfungen der App-Übersicht</string>
     <string name="settings_no_drawer_shortcuts">Es sind bisher keine Verknüpfungen vorhanden. Verwende „+“ neben einer App-Aktion im Menü, das durch langes Drücken auf eine App in der App-Übersicht geöffnet wird.</string>
     <string name="cd_remove_drawer_shortcut">Entferne die Verknüpfung aus der App-Übersicht</string>
