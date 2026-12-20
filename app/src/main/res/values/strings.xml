@@ -209,6 +209,8 @@
     <string name="settings_accessibility_permission_enabled">Granted for Fokus Launcher</string>
     <string name="settings_accessibility_permission_disabled">Required only for return home after long lock</string>
     <string name="settings_accessibility_long_lock_required">Required only for return home after long lock</string>
+    <string name="accessibility_lock_service_description">Supports optional double-tap screen locking on the Fokus home screen and returning to this launcher after a long lock if enabled in the app. It does not read the screen content of other apps or collect their data.</string>
+    <string name="accessibility_prominent_disclosure_body">Fokus uses AccessibilityService only for optional double-tap screen locking and returning to the home screen after a long lock (if enabled). It does not read other apps\' screens. Processing stays on your device; we do not sell, upload, or use this data for advertising or analytics. You can enable or disable the service in Android settings.</string>
     <string name="settings_home_widgets">Configure widgets</string>
     <string name="settings_home_widgets_subtitle">Choose which widgets to show and which apps to open when you tap them</string>
     <string name="settings_show_home_clock">Show clock</string>
