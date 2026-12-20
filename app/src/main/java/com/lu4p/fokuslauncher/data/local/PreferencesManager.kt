@@ -1289,15 +1289,11 @@ private constructor(
 
     suspend fun getLongLockLastScreenOffAtMs(): Long = longLockLastScreenOffAtMsFlow.first()
 
-    /** Resets user settings, retaining install-local invitation history. */
+    /** Resets user settings. */
     suspend fun clearAll() {
         noteStorage.withLock {
             dataStore.edit { prefs ->
-                val completedAt = prefs[DISCORD_INVITATION_COMPLETED_AT_KEY]
-                val outcome = prefs[DISCORD_INVITATION_OUTCOME_KEY]
                 prefs.clear()
-                if (completedAt != null) prefs[DISCORD_INVITATION_COMPLETED_AT_KEY] = completedAt
-                if (outcome != null) prefs[DISCORD_INVITATION_OUTCOME_KEY] = outcome
             }
         }
     }
