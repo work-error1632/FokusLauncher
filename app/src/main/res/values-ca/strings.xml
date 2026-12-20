@@ -213,19 +213,16 @@
         <item quantity="other">%d dreceres configurades</item>
     </plurals>
     <string name="settings_widget_calendar_app">Aplicació del calendari</string>
-    <string name="settings_weblate_subtitle">Contribueix amb traduccions a Weblate</string>
     <string name="settings_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="settings_no_renamed_apps">No hi ha aplicacions reanomenades</string>
     <string name="onboarding_choose_apps">Tria aplicacions</string>
     <string name="visual_style_sage">Salvia</string>
-    <string name="settings_github_subtitle">Veure el codi font i contribuir</string>
     <string name="onboarding_skip">Omet</string>
     <string name="onboarding_tip_longpress">Mantén premut a la pantalla d\'inici per a editar o obrir la configuració</string>
     <string name="settings_dot_search_add_search_target_app">Objectiu de cerca</string>
     <string name="settings_dot_search_search_mode_label">Objectiu de cerca</string>
     <string name="settings_profile_names_reset">Restableix</string>
     <string name="settings_edit_app_categories">Edita categories d\'aplicacions</string>
-    <string name="settings_github_title">Marca amb estrella a GitHub</string>
     <string name="settings_dot_search_shortcut_mode_label">S\'obri de manera immediata</string>
     <string name="settings_glow_label">Resplendor</string>
     <string name="settings_swipe_right">Lliscar a la dreta</string>
@@ -279,7 +276,6 @@
     <string name="settings_dot_search_title">Cerca per punt i dreceres</string>
     <string name="settings_long_lock_duration_subtitle">Quant de temps ha d\'estar bloquejat el dispositiu perquè Fokus torne a la pantalla d\'inici en desbloquejar.</string>
     <string name="settings_weather_location_enable_button">Habilita</string>
-    <string name="settings_matrix_subtitle">Obtén ajuda i comparteix comentaris</string>
     <string name="settings_weather_app">Aplicació del temps</string>
     <string name="settings_section_hidden_apps">Aplicacions ocultes</string>
     <string name="onboarding_welcome_subtitle">Una pantalla d\'inici mínima</string>
@@ -310,9 +306,7 @@
     <string name="settings_dot_search_screen_title">Cerca per punt i dreceres</string>
     <string name="onboarding_swipe_not_set">No configurat</string>
     <string name="accessibility_prominent_disclosure_not_now">Ara no</string>
-    <string name="settings_weblate_title">Ajuda a traduir</string>
     <string name="settings_home_date_format_month_long">Mes DD, AAAA</string>
-    <string name="settings_connect_section">Connectar</string>
     <string name="settings_temperature_unit_system">Automàtic (configuració regional)</string>
     <string name="settings_dot_search_pick_default_app">Tria aplicació per a `. consulta`</string>
     <string name="double_tap_lock_failed">No s\'ha pogut bloquejar el dispositiu</string>
@@ -320,7 +314,6 @@
     <string name="onboarding_set_default_subtitle">Estableix Fokus com a predeterminat per a utilitzar-lo cada vegada que tornes a la pantalla d\'inici</string>
     <string name="visual_style_rose">Rosa</string>
     <string name="visual_style_sky">Cel</string>
-    <string name="settings_matrix_title">Uneix-te a la discussió</string>
     <string name="settings_glow_subtitle">Aurèola suave al text i les icones</string>
     <plurals name="settings_categories_count">
         <item quantity="one">%d categoria</item>

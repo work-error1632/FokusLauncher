@@ -121,13 +121,6 @@
     <string name="settings_weather_location_enable_button">Aktifkan</string>
     <string name="settings_weather_app_system_default">Default sistem</string>
     <string name="settings_weather_app_not_configured">Belum dikonfigurasi</string>
-    <string name="settings_connect_section">Hubungkan</string>
-    <string name="settings_github_title">Beri bintang di GitHub</string>
-    <string name="settings_github_subtitle">Lihat source code dan berkontribusi</string>
-    <string name="settings_weblate_title">Bantu menerjemahkan</string>
-    <string name="settings_weblate_subtitle">Berkontribusilah pada terjemahan di Weblate</string>
-    <string name="settings_matrix_title">Bergabung dalam diskusi</string>
-    <string name="settings_matrix_subtitle">Dapatkan bantuan dan bagikan masukan</string>
     <string name="onboarding_welcome_subtitle">Layar utama minimalis</string>
     <string name="onboarding_get_started">Mulai</string>
     <string name="onboarding_background_title">Pilih latar belakang Anda</string>
@@ -457,8 +450,6 @@
     <string name="settings_arcticons_install_fdroid">Buka F-Droid</string>
     <string name="settings_arcticons_install_play">Buka Play Store</string>
     <string name="cd_app_icon">Ikon aplikasi</string>
-    <string name="settings_paypal_title">Traktir saya istirahat untuk fokus</string>
-    <string name="settings_paypal_subtitle">Berikan tip melalui PayPal—dukungan untuk membeli kafein sangat diterima</string>
     <string name="configuration_backup_title">Impor / ekspor konfigurasi</string>
     <string name="configuration_backup_subtitle">Cadangkan pengaturan Anda atau pulihkan konfigurasi tersimpan</string>
     <string name="configuration_backup_busy">Memproses…</string>

@@ -279,9 +279,6 @@
     <string name="settings_weather_location_enable_button">Aktivoi</string>
     <string name="settings_weather_app_system_default">Järjestelmän oletus</string>
     <string name="settings_weather_app_not_configured">Ei konfiguroitu</string>
-    <string name="settings_connect_section">Yhdistä</string>
-    <string name="settings_weblate_title">Auta kääntämään (paranna suomennostani)</string>
-    <string name="settings_matrix_title">Liity keskusteluun</string>
     <string name="shortcut_target_app_with_label">%1$s - %2$s</string>
     <string name="category_add_error_duplicate">Kategoria nimeltä \"%1$s\" on jo olemassa. Jos kirjoitit käännetyn sanan, se voi vastata jotain oletuskategoriaa.</string>
     <string name="widget_initial_height">%1$ddp</string>
@@ -300,8 +297,4 @@
     <string name="settings_look_locked_image_wallpaper">Ei käytettävissä taustakuvan kanssa. Aseta musta tausta käyttääksesi värejä ja hehkua.</string>
     <string name="settings_glow_subtitle">Pehmeä sädekehä teksteillä ja ikoneilla</string>
     <string name="onboarding_location_subtitle">Sijaintia käytetään nykyisen sään näyttämiseksi kotinäytöllä. Jos ohitat, sääwidget piilotetaan.</string>
-    <string name="settings_github_title">Anna tähti GitHubissa</string>
-    <string name="settings_github_subtitle">Katso lähdekoodia ja osallistu</string>
-    <string name="settings_weblate_subtitle">Osallistu kääntämiseen Weblatessa</string>
-    <string name="settings_matrix_subtitle">Saa apua ja anna palautetta</string>
 </resources>

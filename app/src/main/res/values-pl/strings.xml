@@ -233,13 +233,6 @@
     <string name="settings_weather_app_system_default">Domyślna systemu</string>
     <string name="settings_weather_app_not_configured">Nie ustawiona</string>
     <!-- Settings - Connect section -->
-    <string name="settings_connect_section">Nawiąż kontakt</string>
-    <string name="settings_github_title">Oznacz gwiazdką na GitHubie</string>
-    <string name="settings_github_subtitle">Wyświetl kod źródłowy i dołóż swój wkład</string>
-    <string name="settings_weblate_title">Pomóż w tłumaczeniu</string>
-    <string name="settings_weblate_subtitle">Współtwórz tłumaczenia na Weblate</string>
-    <string name="settings_matrix_title">Dołącz do dyskusji</string>
-    <string name="settings_matrix_subtitle">Otrzymaj pomoc i podziel się opinią</string>
     <string name="settings_dot_search_url_template_for_alias">URL dla .%1$s …</string>
     <string name="settings_dot_search_no_web_search_apps">Brak zainstalowanych aplikacji udostępniających wyszukiwanie w internecie lub w aplikacji dla ich pakietu.</string>
     <string name="settings_dot_search_default_label">Domyślna aplikacja wyszukiwania</string>
@@ -495,8 +488,6 @@
     <string name="settings_arcticons_install_fdroid">Otwórz F-Droida</string>
     <string name="settings_arcticons_install_play">Otwórz Sklep Play</string>
     <string name="cd_app_icon">Ikona aplikacji</string>
-    <string name="settings_paypal_title">Kup mi przerwę na skupienie</string>
-    <string name="settings_paypal_subtitle">Napiwki przez PayPal — fundusze na kofeinę mile widziane</string>
     <string name="settings_double_tap">Podwójne stuknięcie</string>
     <string name="settings_double_tap_open_app">Wybierz aplikację do otwarcia po podwójnym stuknięciu</string>
     <string name="configuration_backup_title">Import / eksport konfiguracji</string>

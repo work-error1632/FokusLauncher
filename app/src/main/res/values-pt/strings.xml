@@ -282,11 +282,4 @@
     <string name="settings_weather_location_disabled_subtitle">Toque para permitir acesso à localização</string>
     <string name="settings_weather_app_system_default">Padrão do sistema</string>
     <string name="settings_weather_app_not_configured">Não configurado</string>
-    <string name="settings_connect_section">Conecte-se</string>
-    <string name="settings_github_title">Marcar como favorito no GitHub</string>
-    <string name="settings_github_subtitle">Ver código-fonte e contribuir</string>
-    <string name="settings_weblate_title">Ajude a traduzir</string>
-    <string name="settings_weblate_subtitle">Contribua com traduções no Weblate</string>
-    <string name="settings_matrix_title">Participe da discussão</string>
-    <string name="settings_matrix_subtitle">Obtenha ajuda e partilhe feedback</string>
 </resources>

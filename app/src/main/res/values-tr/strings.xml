@@ -180,13 +180,6 @@
     <string name="settings_weather_location_enable_button">Etkinleştir</string>
     <string name="settings_weather_app_system_default">Sistem varsayılanı</string>
     <string name="settings_weather_app_not_configured">Ayarlanmadı</string>
-    <string name="settings_connect_section">Bağlan</string>
-    <string name="settings_github_title">GitHub\'da yıldız ver</string>
-    <string name="settings_github_subtitle">Kaynak kodunu görüntüle ve katkıda bulun</string>
-    <string name="settings_weblate_title">Çeviriye yardımcı olun</string>
-    <string name="settings_weblate_subtitle">Weblate üzerinden çeviriye katkıda bulunun</string>
-    <string name="settings_matrix_title">Tartışmaya katılın</string>
-    <string name="settings_matrix_subtitle">Yardım alın ve geri bildirim paylaşın</string>
     <string name="drawer_filter_uncategorized">Kategorize edilmemiş</string>
     <string name="category_icon_picker_title">Kategori ikonu</string>
     <string name="category_action_reset_icon">İkonu varsayılana sıfırla</string>

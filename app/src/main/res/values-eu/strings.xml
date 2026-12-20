@@ -93,10 +93,8 @@
     </plurals>
     <string name="category_new_label">Kategoria berria</string>
     <string name="settings_widget_calendar_app">Egutegi-aplikazioa</string>
-    <string name="settings_weblate_subtitle">Itzuli Weblaten</string>
     <string name="settings_no_renamed_apps">Ez dago berrizendatutako aplikaziorik</string>
     <string name="onboarding_choose_apps">Aplikazioak aukeratu</string>
-    <string name="settings_github_subtitle">Ikusi iturburua eta ekarpenak egin</string>
     <string name="onboarding_skip">Saltatu</string>
     <string name="onboarding_tip_longpress">Sakatu luze hasierako pantailan ezarpenak irekitzeko</string>
     <string name="cd_drag_to_reorder">Arrastatu berrantolatzeko</string>
@@ -104,7 +102,6 @@
     <string name="shortcut_open_dialer">Deitu</string>
     <string name="inferred_category_games">Jokuak</string>
     <string name="settings_edit_app_categories">Aplikazioen kategoriak editatu</string>
-    <string name="settings_github_title">Baloratu GitHuben</string>
     <string name="cd_remove_rename">Desegin izena aldaketa</string>
     <string name="category_edit_apps">Editatu aplikazioak</string>
     <string name="drawer_section_other_profile">Beste profil bat</string>
@@ -188,7 +185,6 @@
     <string name="inferred_category_utilities">Tresnak</string>
     <string name="settings_section_home_screen">Hasierako pantaila</string>
     <string name="settings_weather_location_enable_button">Aktibatu</string>
-    <string name="settings_matrix_subtitle">Laguntza eskatu eta iritziak partekatu</string>
     <string name="settings_weather_app">Eguraldi aplikazioa</string>
     <string name="action_add_to_home">Gehitu hasierako pantailan</string>
     <string name="settings_section_hidden_apps">Aplikazio ezkutuak</string>
@@ -240,10 +236,8 @@
     <string name="action_remove_from_home">Kendu hasierako pantailatik</string>
     <string name="onboarding_swipe_not_set">Ez dago</string>
     <string name="action_done">Eginda</string>
-    <string name="settings_weblate_title">Lagundu itzultzen</string>
     <string name="settings_home_date_format_month_long">Hilabetea DD, YYYY</string>
     <string name="category_action_reset_icon">Jatorrizko ikonoa</string>
-    <string name="settings_connect_section">Konektatu</string>
     <string name="settings_dot_search_pick_default_app">Aukeratu aplikazioa `. galdera` erabiltzeko</string>
     <string name="settings_set_black_wallpaper">Ezarri atzeko kolore beltza</string>
     <string name="category_name_label">Kategoriaren izena</string>
@@ -254,7 +248,6 @@
     <string name="onboarding_set_default_subtitle">Fokus jarri abiarazle lehenetsi gisa etxera itzultzen zaren bakoitzean erabiltzeko</string>
     <string name="cd_menu">Menua</string>
     <string name="drawer_private_space_lock">Itxi Eremu Pribatua</string>
-    <string name="settings_matrix_title">Bat egin eztabaidarekin</string>
     <string name="icon_cat_privacy">Pribatutasuna</string>
     <plurals name="settings_categories_count">
         <item quantity="one">Kategoria %d</item>

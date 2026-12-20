@@ -249,13 +249,6 @@
     <string name="settings_weather_location_enable_button">Attiva</string>
     <string name="settings_weather_app_system_default">Predefinito di sistema</string>
     <string name="settings_weather_app_not_configured">Non configurato</string>
-    <string name="settings_connect_section">Partecipa</string>
-    <string name="settings_github_title">Metti una stella su GitHub</string>
-    <string name="settings_github_subtitle">Visualizza il codice sorgente e contribuisci</string>
-    <string name="settings_weblate_title">Aiuta a tradurre</string>
-    <string name="settings_weblate_subtitle">Contribuisci alle traduzioni su Weblate</string>
-    <string name="settings_matrix_title">Partecipa alla discussione</string>
-    <string name="settings_matrix_subtitle">Ottieni assistenza e condividi feedback</string>
     <string name="settings_swipe_left">Scorrimento a sinistra</string>
     <string name="settings_swipe_right">Scorrimento a destra</string>
     <string name="settings_glow_subtitle">Alone morbido su testi e icone</string>
@@ -479,8 +472,6 @@
     <string name="settings_arcticons_install_fdroid">Apri F-Droid</string>
     <string name="settings_arcticons_install_play">Apri Play Store</string>
     <string name="cd_app_icon">Icona dell\'app</string>
-    <string name="settings_paypal_title">Offrimi una pausa focus</string>
-    <string name="settings_paypal_subtitle">Donazione tramite PayPal — contributi per il caffè benaccetti</string>
     <string name="settings_double_tap">Doppio tocco</string>
     <string name="settings_double_tap_open_app">Scegli app per il doppio tocco</string>
     <string name="configuration_backup_title">Importa / esporta configurazione</string>

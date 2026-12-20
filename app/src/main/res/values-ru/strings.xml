@@ -281,7 +281,6 @@
         <item quantity="many">%d категорий</item>
         <item quantity="other">%d категорий</item>
     </plurals>
-    <string name="settings_github_title">Поставить звезду на GitHub</string>
     <string name="settings_weather_location_disabled">Применить местоположение для погоды</string>
     <string name="settings_font_import_ttf">Импорт шрифта (.ttf)</string>
     <string name="settings_export_logs_title">Экспорт логов приложения</string>
@@ -338,9 +337,7 @@
     <string name="settings_show_home_screen_time_subtitle_grant_access">Требуется доступ к статистике использования — включите его в системных настройках</string>
     <string name="visual_style_gold">Золотой</string>
     <string name="settings_font_import_failed_io">Не удалось сохранить файл шрифта</string>
-    <string name="settings_weblate_subtitle">Участвуйте в переводе на Weblate</string>
     <string name="visual_style_sage">Шалфейный</string>
-    <string name="settings_github_subtitle">Посмотреть исходный код и внести вклад</string>
     <string name="media_like">Нравится</string>
     <string name="media_notification_listener_label">Fokus: Сейчас воспроизводится</string>
     <string name="media_save">Сохранить в библиотеке</string>
@@ -351,18 +348,14 @@
     <string name="visual_style_neon_pink">Ярко-розовый</string>
     <string name="visual_style_neon_amber">Коралловый</string>
     <string name="settings_weather_location_enable_button">Включить</string>
-    <string name="settings_matrix_subtitle">Получайте помощь и делитесь отзывами</string>
     <string name="cd_restore_archived_app">Восстановить архивированное приложение</string>
     <string name="media_next_track">Следующий трек</string>
     <string name="settings_font_import_failed_invalid">Этот файл не является допустимым шрифтом TrueType</string>
     <string name="settings_no_archived_apps">Нет архивированных приложений</string>
     <string name="settings_show_home_media_subtitle">Текущее воспроизведение и кнопки управления, когда активно аудио</string>
-    <string name="settings_weblate_title">Помочь с переводом</string>
     <string name="media_unsave">Удалить из библиотеки</string>
-    <string name="settings_connect_section">Связь</string>
     <string name="visual_style_rose">Ярко-розовый</string>
     <string name="visual_style_sky">Небесный</string>
-    <string name="settings_matrix_title">Присоединяйтесь к обсуждению</string>
     <string name="settings_glow_subtitle">Мягкий ореол вокруг текста и значков</string>
     <string name="media_previous_track">Предыдущий трек</string>
     <string name="settings_show_home_screen_time">Показывать время использования экрана</string>
@@ -413,7 +406,6 @@
     <string name="settings_world_clock_search_zones">Поиск часовых поясов</string>
     <string name="settings_world_clock_edit_city">Редактировать город</string>
     <string name="settings_world_clock_city_zone">Часовой пояс</string>
-    <string name="settings_paypal_subtitle">Поддержать через PayPal — буду рад донату на кофе</string>
     <string name="pomodoro_pause">Пауза Pomodoro</string>
     <string name="settings_pomodoro_break_duration_subtitle">Длина по умолчанию при выборе перерыва</string>
     <string name="pomodoro_increase">Добавить минуту</string>
@@ -446,7 +438,6 @@
     <string name="settings_look_section_wallpaper">Обои</string>
     <string name="pomodoro_play">Запустить Pomodoro</string>
     <string name="settings_arcticons_install_play">Открыть Play Store</string>
-    <string name="settings_paypal_title">Угостить разработчика кофе</string>
     <string name="pomodoro_dismiss_alarm">Отключить будильник</string>
     <string name="settings_show_home_pomodoro_subtitle_grant_notifications">Требуются уведомления — включите, чтобы таймер мог четко оповещать об окончании</string>
     <string name="settings_apps_management_title">Скрытые, переименованные и архивные</string>

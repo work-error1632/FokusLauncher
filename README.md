@@ -1,47 +1,10 @@
 # Fokus Launcher
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Join Discord](https://img.shields.io/badge/Join-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/DHVPC9Ty7g)
-<a href="https://hosted.weblate.org/engage/fokus-launcher/">
-<img src="https://hosted.weblate.org/widget/fokus-launcher/fokus-launcher-app/svg-badge.svg" alt="Translation status" />
-</a>
 
 Fokus Launcher is an Android launcher for people who want a simpler, cleaner
 default experience. It focuses on fast access to time, weather, and core apps,
 with minimal visual noise.
-
-[<img src="https://f-droid.org/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/io.github.luantak.fokuslauncher/)
-
-## Screenshots
-
-<p align="center">
-  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-1.png">
-    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-1.png" alt="Screenshot 1" width="30%" />
-  </a>
-  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-2.png">
-    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-2.png" alt="Screenshot 2" width="30%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-3.png">
-    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-3.png" alt="Screenshot 3" width="30%" />
-  </a>
-  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-4.png">
-    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-4.png" alt="Screenshot 4" width="30%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-5.png">
-    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-5.png" alt="Screenshot 5" width="30%" />
-  </a>
-  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-6.png">
-    <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot-6.png" alt="Screenshot 6" width="30%" />
-  </a>
-</p>
 
 ## Current Feature Set
 
@@ -145,24 +108,6 @@ preferences, and Navigation Compose for screen flow.
 
 **Double tap to lock** requires device administrator approval. **Return home
 after long lock** requires the optional accessibility service.
-
-## Contributing
-
-If you want to improve Fokus, open an issue or send a pull request with a clear
-problem statement and reproduction details when relevant. Focused changes,
-thoughtful UX decisions, and good test coverage are always appreciated. For bug
-reports, **Settings → Export app logs** can attach a diagnostic file to your
-message.
-
-### Translations
-
-All UI strings can be translated in your language through
-[Weblate](https://hosted.weblate.org/engage/fokus-launcher/).
-
-### Community
-
-If you want to chat about Fokus feel free to join us on Discord
-[here](https://discord.gg/DHVPC9Ty7g).
 
 ## License
 

@@ -162,10 +162,6 @@
     <string name="settings_return_home_after_long_lock_subtitle">Après le déverrouillage, afficher l\'écran d\'accueil si le périphérique est resté longtemps verrouillé</string>
     <string name="settings_long_lock_duration">Durée du verrouillage long</string>
     <string name="settings_long_lock_duration_subtitle">Durée durant laquelle le périphérique doit rester verrouillé, suite à laquelle Fokus revient à l\'écran d\'accueil après le déverrouillage.</string>
-    <string name="settings_matrix_title">Rejoindre la discussion</string>
-    <string name="settings_weblate_subtitle">Contribuer à la traduction sur Weblate</string>
-    <string name="settings_github_title">Mettre une étoile sur GitHub</string>
-    <string name="settings_github_subtitle">Voir les sources et contribuer</string>
     <string name="onboarding_tips_title">Astuces rapides</string>
     <string name="onboarding_tip_swipe">Balayer vers le haut pour ouvrir le tiroir d\'applications</string>
     <string name="onboarding_tip_longpress">Appuyer longtemps sur l\'accueil pour ouvrir ou modifier les réglages</string>
@@ -176,7 +172,6 @@
     <string name="settings_weather_location_disabled_subtitle">Appuyer pour autoriser l\'accès à la localisation</string>
     <string name="settings_weather_location_enable_button">Activer</string>
     <string name="settings_weather_app_not_configured">Pas configuré</string>
-    <string name="settings_connect_section">Connecter</string>
     <string name="settings_drawer_app_sort_custom">Personnalisé</string>
     <string name="settings_drawer_app_sort_alphabetical">A–Z</string>
     <string name="settings_drawer_app_sort">Tri des applications</string>
@@ -253,8 +248,6 @@
     <string name="onboarding_swipe_change">Modifier</string>
     <string name="onboarding_swipe_not_set">Non défini</string>
     <string name="settings_weather_app_system_default">Réglage par défaut du système</string>
-    <string name="settings_weblate_title">Aider à traduire</string>
-    <string name="settings_matrix_subtitle">Obtenir de l\'aide et partager son expérience</string>
     <string name="settings_dot_search_url_template_help">Vous pouvez utiliser un lien HTTPS, ou un lien interne à une application (par exemple intent://). Mettez %1$s où les termes de votre requête doivent être insérés — le lanceur effectuera le remplacement avec ce que vous saisirez avec `. requête` ou `.x requête`. Exemple : https://example.com/search?q=%1$s</string>
     <string name="settings_dot_search_add_shortcut_title">Ajouter un raccourci</string>
     <string name="settings_dot_search_add_shortcut_app">Raccourci à lancer</string>
@@ -452,7 +445,6 @@
     <string name="settings_other_widget_already_added">Déjà ajouté</string>
     <string name="home_countdown_now">Maintenant</string>
     <string name="home_countdown_past">Passé</string>
-    <string name="settings_paypal_subtitle">Pourboire via Paypal – une petite dose de café pour le développeur est bienvenue !</string>
     <string name="settings_add_other_widget_title">Choisir le type de widget</string>
     <string name="settings_arcticons_drawer_icons_subtitle">Montrer les icônes Arcticons à côté des noms d\'applis dans le tiroir</string>
     <string name="settings_arcticons_drawer_icons_subtitle_missing">Arcticons exigés — Activez les pour les installer</string>
@@ -460,7 +452,6 @@
     <string name="settings_countdown_event">Décompte</string>
     <string name="settings_arcticons_install_message">Fokus Launcher utilise le pack d\'icônes Arcticons pour des icônes simplifiées dans le tiroir. Installez Arcticons de F-Droid ou le Play Store, puis activez cette paramètre à nouveau.</string>
     <string name="settings_arcticons_install_play">Ouvrir Play Store</string>
-    <string name="settings_paypal_title">Acheter moi une pause</string>
     <string name="settings_countdown_clear">Réinitialiser le décompte</string>
     <string name="settings_pomodoro_configure_subtitle">%1$s et les durées de pause pour la minuterie d\'accueil</string>
     <string name="settings_arcticons_install_title">Installer Arcticons ?</string>
